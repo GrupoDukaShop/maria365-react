@@ -383,8 +383,6 @@ export default function App() {
 
           <BuyBtn onClick={checkout} />
 
-          <img src="img6.png" alt="" className="w-60 mx-auto rounded-xl block" />
-
           <div className="text-center">
             <h2 className="text-lg font-semibold text-gray-900">Nosso Devocional é confiável?</h2>
             <p className="text-sm text-gray-600 mt-1">
