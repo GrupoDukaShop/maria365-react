@@ -392,7 +392,7 @@ export default function App() {
             </p>
           </div>
 
-          <Carousel images={['img7.png','img8.png','img9.png','img10.png','img11.png','img12.png']} />
+          <Carousel images={['img7.PNG','img8.PNG','img9.PNG','img10.PNG','img11.PNG','img12.PNG']} />
 
           <BuyBtn onClick={checkout} />
 
