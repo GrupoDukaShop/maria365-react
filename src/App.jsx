@@ -25,11 +25,11 @@ function BuyBtn({ onClick }) {
         onClick={onClick}
         className="btn-pulse-green w-full bg-green-500 hover:bg-green-600 text-white font-bold py-5 rounded-xl text-base transition-colors"
       >
-        EU QUERO MARIA COMIGO!
+        I WANT MARY WITH ME!
       </button>
       <p className="text-center text-sm">
-        <span className="text-red-500"><s>De R$97</s></span>
-        <span className="text-green-700 font-bold ml-1"> por apenas R$37,00 ou 8x de R$5,38</span>
+        <span className="text-red-500"><s>Was $97</s></span>
+        <span className="text-green-700 font-bold ml-1"> now just $37.00 or 4 payments of $9.25</span>
       </p>
     </div>
   )
@@ -92,9 +92,9 @@ function LoadingStep({ onDone }) {
 
   return (
     <div className="step-enter flex flex-col gap-6 text-center">
-      <h1 className="text-lg font-semibold text-gray-900">Gerando seu Devocional 🙏❤️</h1>
+      <h1 className="text-lg font-semibold text-gray-900">Generating your Devotional 🙏❤️</h1>
       <div className="w-full max-h-72 rounded-2xl overflow-hidden border border-sky-100">
-        <img src="capa2.jpg" alt="Devocional" className="w-full h-full object-cover" />
+        <img src="capa2.jpg" alt="Devotional" className="w-full h-full object-cover" />
       </div>
       <div className="flex flex-col gap-1.5">
         <div className="w-full bg-gray-200 rounded-full h-3">
@@ -110,7 +110,7 @@ function LoadingStep({ onDone }) {
           onClick={onDone}
           className="btn-pulse-blue w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-xl text-base transition-colors"
         >
-          CONTINUAR
+          CONTINUE
         </button>
       )}
     </div>
@@ -143,7 +143,7 @@ export default function App() {
   }
 
   function checkout() {
-    fbq('track', 'InitiateCheckout', { value: 37.00, currency: 'BRL' })
+    fbq('track', 'InitiateCheckout', { value: 37.00, currency: 'USD' })
     setTimeout(() => {
       window.location.href = 'https://pay.lowify.com.br/checkout.php?product_id=d2naGz'
     }, 300)
@@ -158,21 +158,21 @@ export default function App() {
 
       case 0: return (
         <div className="step-enter flex flex-col items-center gap-6 text-center">
-          <p className="text-sky-600 font-bold text-lg tracking-wide">ISSO NÃO É POR ACASO...</p>
+          <p className="text-sky-600 font-bold text-lg tracking-wide">THIS IS NOT BY CHANCE...</p>
           <p className="text-gray-700 text-base">
-            Se você chegou até aqui, é porque <strong>ELA TE CHAMOU</strong> ❤️ 🙏🏻
+            If you've made it here, it's because <strong>SHE CALLED YOU</strong> ❤️ 🙏
           </p>
           <div className="w-52 h-64 rounded-2xl overflow-hidden border border-sky-100 shadow-sm">
-            <img src="capa.jpg" alt="Capa" className="w-full h-full object-cover" />
+            <img src="capa.jpg" alt="Cover" className="w-full h-full object-cover" />
           </div>
           <p className="text-sky-700 font-bold text-base">
-            Mas agora... VOCÊ VAI TER CORAGEM DE DIZER "SIM"?
+            But now... DO YOU HAVE THE COURAGE TO SAY "YES"?
           </p>
           <button onClick={next} className="btn-pulse-blue w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-xl text-base transition-colors">
-            INICIAR JORNADA
+            START THE JOURNEY
           </button>
           <p className="text-gray-500 text-sm leading-relaxed">
-            📜 Responda algumas perguntas rápidas... E receba um Devocional feito para você. Com oração, direção e fé.
+            📜 Answer a few quick questions... and receive a Devotional made just for you. With prayer, guidance, and faith.
           </p>
         </div>
       )
@@ -181,12 +181,12 @@ export default function App() {
         <div className="step-enter flex flex-col gap-6">
           <div className="text-center">
             <h1 className="text-lg font-semibold text-gray-900 leading-snug">
-              Gostaria de deixar seu nome para que o incluamos em nosso Livro de Orações?
+              Would you like to leave your name so we can include it in our Prayer Book?
             </h1>
             <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-              Com grande alegria, levaremos seu nome ao altar em nossas preces diárias.
-              Ao registrá-lo aqui, unimos sua intenção à nossa comunidade de fé, confiando
-              tudo ao Coração Misericordioso de Jesus e à intercessão de Nossa Senhora. 🙏🌹
+              With great joy, we'll carry your name to the altar in our daily prayers.
+              By registering it here, you join your intention to our community of faith, entrusting
+              everything to the Merciful Heart of Jesus and the intercession of Our Lady. 🙏🌹
             </p>
           </div>
           <div className="flex flex-col gap-3">
@@ -197,7 +197,7 @@ export default function App() {
               <input
                 autoFocus
                 type="text"
-                placeholder="Digite seu nome aqui"
+                placeholder="Type your name here"
                 value={nomeInput}
                 onChange={e => setNomeInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && submitNome()}
@@ -205,7 +205,7 @@ export default function App() {
               />
             </label>
             <button onClick={submitNome} className="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-xl text-base transition-colors">
-              Enviar
+              Submit
             </button>
           </div>
         </div>
@@ -214,14 +214,14 @@ export default function App() {
       case 2: return (
         <div className="step-enter flex flex-col gap-6 text-center">
           <h1 className="text-lg font-semibold text-gray-900 leading-snug">
-            <span className="text-sky-500 font-bold">{nome}</span>, é uma bênção contar com sua presença! 🙏
+            <span className="text-sky-500 font-bold">{nome}</span>, it's a blessing to have you with us! 🙏
           </h1>
           <p className="text-base text-gray-700 leading-relaxed">
-            Seu nome já foi cuidadosamente incluído em nosso Livro de Orações.
-            Ele será lembrado com carinho e fé em cada dia, diante do altar do Senhor.
+            Your name has already been carefully added to our Prayer Book.
+            It will be lovingly remembered in faith, every day, before the altar of the Lord.
           </p>
           <button onClick={next} className="btn-pulse-blue w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-xl text-base transition-colors">
-            CONTINUAR
+            CONTINUE
           </button>
         </div>
       )
@@ -229,15 +229,15 @@ export default function App() {
       case 3: return (
         <div className="step-enter flex flex-col gap-5">
           <h1 className="text-lg font-semibold text-gray-900 text-center leading-snug">
-            Em quais áreas você deseja colocar seu coração neste Devocional?
+            Which areas of your life would you like to put your heart into with this Devotional?
           </h1>
           <div className="flex flex-col gap-3">
             {[
-              ['💵', 'Minha vida financeira e profissional'],
-              ['💓', 'Harmonia nos relacionamentos familiares'],
-              ['🛐', 'Proteção e força espiritual'],
-              ['🙏', 'Minha caminhada de fé'],
-              ['💭', 'Outra intenção'],
+              ['💵', 'My financial and professional life'],
+              ['💓', 'Harmony in my family relationships'],
+              ['🛐', 'Spiritual protection and strength'],
+              ['🙏', 'My walk of faith'],
+              ['💭', 'Another intention'],
             ].map(([e, t]) => <QuizOpt key={t} emoji={e} text={t} onClick={next} />)}
           </div>
         </div>
@@ -246,15 +246,15 @@ export default function App() {
       case 4: return (
         <div className="step-enter flex flex-col gap-5">
           <h1 className="text-lg font-semibold text-gray-900 text-center leading-snug">
-            Como está o seu coração espiritual neste momento?
+            How is your spiritual heart right now?
           </h1>
           <div className="flex flex-col gap-3">
             {[
-              ['❤️‍🔥', 'Sinto que preciso de uma purificação interior'],
-              ['🌿', 'Busco uma renovação espiritual'],
-              ['🕊️', 'Estou em paz, mas desejo mais clareza e direção'],
-              ['🛡️', 'Sinto necessidade de proteção e paz espiritual'],
-              ['🙏', 'Quero fortalecer minha fé e minha comunhão com Deus'],
+              ['❤️‍🔥', 'I feel I need inner purification'],
+              ['🌿', 'I am seeking spiritual renewal'],
+              ['🕊️', 'I am at peace, but I want more clarity and direction'],
+              ['🛡️', 'I feel I need protection and spiritual peace'],
+              ['🙏', 'I want to strengthen my faith and my communion with God'],
             ].map(([e, t]) => <QuizOpt key={t} emoji={e} text={t} onClick={next} />)}
           </div>
         </div>
@@ -263,13 +263,13 @@ export default function App() {
       case 5: return (
         <div className="step-enter flex flex-col gap-5">
           <h1 className="text-lg font-semibold text-gray-900 text-center leading-snug">
-            Você sente que há algo em sua vida que, apesar de seus esforços, ainda não se resolve?
+            Do you feel there's something in your life that, despite your efforts, still hasn't been resolved?
           </h1>
           <div className="flex flex-col gap-3">
             {[
-              ['😟', 'Sim… Sinto que tudo está travado, e nada parece dar certo.'],
-              ['😔', 'Sim… Algumas áreas da minha vida parecem estagnadas.'],
-              ['🥰', 'Graças a Deus, sinto que tudo está fluindo bem no momento.'],
+              ['😟', 'Yes… I feel like everything is stuck, and nothing seems to work out.'],
+              ['😔', 'Yes… Some areas of my life feel stagnant.'],
+              ['🥰', 'Thank God, I feel like everything is flowing well right now.'],
             ].map(([e, t]) => <QuizOpt key={t} emoji={e} text={t} onClick={next} />)}
           </div>
         </div>
@@ -278,25 +278,25 @@ export default function App() {
       case 6: return (
         <div className="step-enter flex flex-col gap-5">
           <div className="text-center">
-            <h1 className="text-xl font-bold text-gray-900">Deus quer te abençoar hoje! ✨🙏</h1>
+            <h1 className="text-xl font-bold text-gray-900">God wants to bless you today! ✨🙏</h1>
             <p className="mt-2 text-base text-gray-700 leading-relaxed">
-              <span className="text-sky-500 font-bold">{nome}</span>, se você pudesse ver{' '}
-              <strong className="text-sky-700">seu maior desejo realizado</strong>, o que pediria?
+              <span className="text-sky-500 font-bold">{nome}</span>, if you could see{' '}
+              <strong className="text-sky-700">your greatest wish come true</strong>, what would you ask for?
             </p>
           </div>
           <p className="text-sm text-gray-600 text-center leading-relaxed">
-            Talvez seja <strong>uma cura</strong>, ou a <strong>restauração da sua família</strong>,
-            a <strong>libertação de um vício</strong>, a <strong>prosperidade financeira</strong>,
-            o reencontro com <strong>o amor verdadeiro</strong> ou, simplesmente,
-            a <strong>paz no coração</strong>...
+            Maybe it's <strong>healing</strong>, or the <strong>restoration of your family</strong>,
+            <strong> freedom from an addiction</strong>, <strong>financial prosperity</strong>,
+            finding <strong>true love</strong> again, or simply,
+            <strong> peace of heart</strong>...
           </p>
           <div className="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-center flex flex-col gap-2">
             <p className="text-sm text-gray-700 leading-relaxed">
-              Declare com fé seu pedido abaixo. Nossa Senhora, cheia de graça e fonte de bênçãos,
-              levará sua súplica até o coração de Jesus. Ela intercederá poderosamente por você! ❤️🌹
+              Declare your request below in faith. Our Lady, full of grace and a source of blessings,
+              will carry your prayer to the heart of Jesus. She will intercede powerfully for you! ❤️🌹
             </p>
             <p className="text-sm text-gray-600">
-              Acredite: nada é impossível para Deus. Com este Devocional, Ele agirá com amor e poder em sua vida. 🙌
+              Believe: nothing is impossible for God. With this Devotional, He will move with love and power in your life. 🙌
             </p>
           </div>
           <div className="flex flex-col gap-3">
@@ -307,7 +307,7 @@ export default function App() {
               <input
                 autoFocus
                 type="text"
-                placeholder="Digite aqui sua prece..."
+                placeholder="Type your prayer here..."
                 value={preceInput}
                 onChange={e => setPreceInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && submitPrece()}
@@ -315,7 +315,7 @@ export default function App() {
               />
             </label>
             <button onClick={submitPrece} className="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-xl text-base transition-colors">
-              CONTINUAR
+              CONTINUE
             </button>
           </div>
         </div>
@@ -324,18 +324,18 @@ export default function App() {
       case 7: return (
         <div className="step-enter flex flex-col gap-5">
           <h1 className="text-lg font-semibold text-gray-900 text-center leading-snug">
-            Se você pudesse viver os ensinamentos de Jesus de forma prática no seu dia a dia
-            com a intercessão de Nossa Senhora, isso seria valioso para você?
+            If you could live out the teachings of Jesus in a practical way in your daily life,
+            with the intercession of Our Lady, would that be valuable to you?
           </h1>
           <div className="flex flex-col gap-3">
             {[
-              ['🙏', 'Sim, seria muito valioso para minha vida!'],
-              ['🙌', 'Sim, acredito que seria útil sim.'],
-              ['🤔', 'Talvez… depende de como isso se aplicaria.'],
+              ['🙏', 'Yes, it would be so valuable for my life!'],
+              ['🙌', 'Yes, I believe it would be helpful.'],
+              ['🤔', 'Maybe… it depends on how it would apply.'],
             ].map(([e, t]) => <QuizOpt key={t} emoji={e} text={t} onClick={next} />)}
           </div>
           <p className="text-center text-sm font-semibold text-sky-600">
-            Você está prestes a viver uma grande transformação espiritual! 🙏❤️
+            You're about to experience a major spiritual transformation! 🙏❤️
           </p>
         </div>
       )
@@ -345,17 +345,17 @@ export default function App() {
       case 9: return (
         <div className="step-enter flex flex-col gap-6 text-center">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Parabéns!</h1>
+            <h1 className="text-2xl font-bold text-gray-900">Congratulations!</h1>
             <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-              Tenho certeza de que o Criador está orgulhoso de você sentir essa vontade de
-              mudança e principalmente de crescer espiritualmente com Jesus!
+              I'm certain the Creator is proud of you for wanting this change and,
+              above all, for wanting to grow spiritually with Jesus!
             </p>
           </div>
           <h2 className="text-base font-semibold text-gray-800">
-            A mudança que Jesus fará na sua vida em 2025:
+            The change Jesus will bring to your life this year:
           </h2>
           <button onClick={next} className="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-xl text-base transition-colors">
-            CONTINUAR
+            CONTINUE
           </button>
         </div>
       )
@@ -363,14 +363,14 @@ export default function App() {
       case 10: return (
         <div className="step-enter flex flex-col gap-6 pb-6">
           <h1 className="text-lg font-bold text-center leading-snug">
-            <span className="text-sky-600">Seu Devocional com Maria está pronto!</span>
-            <strong> Veja abaixo 🙏</strong>
+            <span className="text-sky-600">Your Devotional with Mary is ready!</span>
+            <strong> See it below 🙏</strong>
           </h1>
 
           <img src="img1.png" alt="" className="w-full rounded-xl" />
 
           <h2 className="text-lg font-semibold text-gray-900 text-center">
-            O que está incluso em seu pacote devocional?
+            What's included in your devotional package?
           </h2>
 
           <img src="img2.png" alt="" className="w-full rounded-xl" />
@@ -384,9 +384,9 @@ export default function App() {
           <BuyBtn onClick={checkout} />
 
           <div className="text-center">
-            <h2 className="text-lg font-semibold text-gray-900">Nosso Devocional é confiável?</h2>
+            <h2 className="text-lg font-semibold text-gray-900">Is our Devotional trustworthy?</h2>
             <p className="text-sm text-gray-600 mt-1">
-              SIMM! 100% aqui estão algumas avaliações das pessoas que já adquiriram! 👇
+              YES! 100%. Here are some reviews from people who've already gotten it! 👇
             </p>
           </div>
 
@@ -395,10 +395,10 @@ export default function App() {
           <BuyBtn onClick={checkout} />
 
           <div className="text-center">
-            <h2 className="text-lg font-semibold text-gray-900">Tem Garantia?</h2>
+            <h2 className="text-lg font-semibold text-gray-900">Is there a guarantee?</h2>
             <p className="text-sm text-gray-600 mt-1">
-              SIM! Estamos tão confiantes que o nosso Devocional te ajudará que garantimos
-              um reembolso total no prazo de 90 dias após a compra.
+              YES! We're so confident our Devotional will help you that we offer
+              a full refund within 90 days of purchase.
             </p>
           </div>
 
